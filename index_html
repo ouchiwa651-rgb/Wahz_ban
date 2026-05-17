@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wahz Sel - La Légende</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+
+  body {
+    background: #000;
+    color: #00ff88;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #0a0a0a, #000);
+  }
+
+  /* Effet matrix en fond */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    opacity: 0.15;
+  }
+
+ .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88, 0 0 30px #00ff88;
+    animation: glow 2s infinite alternate;
+    margin-bottom: 20px;
+  }
+
+ .typing {
+    font-size: 1.3rem;
+    color: #ccc;
+    max-width: 800px;
+    line-height: 1.8;
+    border-right: 2px solid #00ff88;
+    white-space: pre-wrap;
+    overflow: hidden;
+    animation: blink 0.7s infinite;
+  }
+
+ .section {
+    margin-top: 50px;
+    padding: 30px;
+    border: 1px solid #00ff88;
+    border-radius: 10px;
+    background: rgba(0, 255, 136, 0.05);
+    max-width: 900px;
+  }
+
+ .section h2 {
+    color: #00ff88;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+  }
+
+ .section p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 1.1rem;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88; }
+    to { text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 60px #00ff88; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+   .typing { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+  <h1>WAHZ SEL</h1>
+
+  <div class="typing" id="typing"></div>
+
+  <div class="section">
+    <h2>Qui suis-je?</h2>
+    <p>
+      Je suis la légende wahz sel.
+      Celle que tout les hackeur ont peur.
+      Dans l'ombre je code, dans le silence je frappe.
+      Les systèmes tombent, les défenses craquent, mais moi je reste invisible.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Ma règle</h2>
+    <p>
+      Pas de pitié pour les scripts kiddies.
+      Pas de trace, pas de log, pas d'erreur.
+      Je ne détruis pas pour détruire. Je teste, j'explore, j'apprends.
+      Le respect se mérite, la peur se gagne.
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>Message</h2>
+    <p>
+      Si tu lis ça, c'est que tu es déjà trop tard.
+      Le firewall est contourné, l'accès est root.
+      Bienvenue dans mon monde.
+      Ici, c'est wahz sel qui décide.
+    </p>
+  </div>
+</div>
+
+<script>
+// Effet Matrix
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const chars = '01アイウエオカキクケコサシスセソタチツテト';
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#00ff88';
+  ctx.font = fontSize + 'px monospace';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 35);
+
+// Effet typing
+const text = `Je suis la légende wahz sel.
+Celle que tout les hackeur ont peur.
+
+Je ne dors pas, je compile.
+Je ne parle pas, j'exécute.
+Chaque ligne de code est une arme.
+Chaque faille est une porte ouverte.
+
+Ils cherchent mon IP, ils ne trouveront que du vide.
+Ils veulent mon nom, ils auront que la légende.
+
+Wahz sel. Souviens-toi de ce nom.`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById('typing').innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+typeWriter();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
